@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAX SUBTITLE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:white;font-family:Tahoma,Arial;padding:16px}
+h1{text-align:center;color:#39d98a}
+.panel{background:#1f2937;padding:15px;border-radius:14px;margin:14px 0}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid #475569;font-size:15px}
+input,textarea{background:#111827;color:white}
+button{background:#16a36a;color:white;border:0;font-weight:bold}
+video{width:100%;background:black;border-radius:12px}
+.preview{position:relative}
+#caption{position:absolute;bottom:45px;left:5%;width:90%;text-align:center;font-size:25px;font-weight:bold;color:white;text-shadow:2px 2px 4px black;pointer-events:none}
+.item{background:#374151;padding:12px;margin:8px 0;border-radius:9px}
+.small{background:#475569}
+</style>
+</head>
+<body>
+
+<h1>MAX SUBTITLE</h1>
+<p style="text-align:center">زیرنویس‌گذار دستی فارسی</p>
+
+<div class="panel">
+<h3>۱. انتخاب ویدیو</h3>
+<input type="file" id="file" accept="video/*">
+<div class="preview">
+<video id="video" controls playsinline></video>
+<div id="caption"></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>۲. ساخت زیرنویس</h3>
+<label>متن زیرنویس فارسی</label>
+<textarea id="words" rows="3" placeholder="متن زیرنویس را بنویسید..."></textarea>
+
+<label>زمان شروع (ثانیه)</label>
+<input id="start" type="number" step="0.1" value="0">
+
+<label>زمان پایان (ثانیه)</label>
+<input id="end" type="number" step="0.1" value="3">
+
+<button onclick="addSubtitle()">افزودن زیرنویس</button>
+<button class="small" onclick="setTime()">ثبت زمان فعلی ویدیو</button>
+</div>
+
+<div class="panel">
+<h3>۳. تنظیم ظاهر نوشته</h3>
+<label>اندازه نوشته</label>
+<input type="range" id="size" min="16" max="55" value="25">
+<label>رنگ نوشته</label>
+<input type="color" id="color" value="#ffffff">
+</div>
+
+<div class="panel">
+<h3>۴. فهرست زیرنویس‌ها</h3>
+<div id="list">هنوز زیرنویسی اضافه نشده است.</div>
+<button onclick="downloadSRT()">دریافت فایل SRT</button>
+</div>
+
+<script>
+const video=document.getElementById('video');
+const caption=document.getElementById('caption');
+let subtitles=[];
+let editIndex=-1;
+
+document.getElementById('file').onchange=e=>{
+ const file=e.target.files[0];
+ if(file) video.src=URL.createObjectURL(file);
+};
+
+document.getElementById('size').oninput=e=>{
+ caption.style.fontSize=e.target.value+'px';
+};
+
+document.getElementById('color').oninput=e=>{
+ caption.style.color=e.target.value;
+};
+
+function setTime(){
+ document.getElementById('start').value=video.currentTime.toFixed(1);
+ document.getElementById('end').value=(video.currentTime+3).toFixed(1);
+}
+
+function addSubtitle(){
+ const text=document.getElementById('words').value.trim();
+ const start=Number(document.getElementById('start').value);
+ const end=Number(document.getElementById('end').value);
+
+ if(!text){alert('متن زیرنویس را بنویسید');return}
+ if(start<0 || end<=start){alert('زمان پایان باید بیشتر از شروع باشد');return}
+
+ const item={text,start,end};
+
+ if(editIndex>=0){
+  subtitles[editIndex]=item;
+  editIndex=-1;
+ }else{
+  subtitles.push(item);
+ }
+
+ subtitles.sort((a,b)=>a.start-b.start);
+ document.getElementById('words').value='';
+ showList();
+}
+
+function showList(){
+ const list=document.getElementById('list');
+ list.innerHTML='';
+
+ if(!subtitles.length){
+  list.textContent='هنوز زیرنویسی اضافه نشده است.';
+  return;
+ }
+
+ subtitles.forEach((s,i)=>{
+  const div=document.createElement('div');
+  div.className='item';
+  const p=document.createElement('p');
+  p.textContent=(i+1)+'. '+s.text+' ('+s.start+' تا '+s.end+' ثانیه)';
+  const edit=document.createElement('button');
+  edit.className='small';
+  edit.textContent='ویرایش';
+  edit.onclick=()=>editSubtitle(i);
+  const del=document.createElement('button');
+  del.style.background='#b91c1c';
+  del.textContent='حذف';
+  del.onclick=()=>{
+   subtitles.splice(i,1);
+   showList();
+  };
+  div.append(p,edit,del);
+  list.appendChild(div);
+ });
+}
+
+function editSubtitle(i){
+ const s=subtitles[i];
+ document.getElementById('words').value=s.text;
+ document.getElementById('start').value=s.start;
+ document.getElementById('end').value=s.end;
+ editIndex=i;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+video.ontimeupdate=()=>{
+ const current=video.currentTime;
+ const active=subtitles.find(s=>current>=s.start && current<s.end);
+ caption.textContent=active?active.text:'';
+};
+
+function timestamp(t){
+ const h=Math.floor(t/3600);
+ const m=Math.floor((t%3600)/60);
+ const s=Math.floor(t%60);
+ const ms=Math.floor((t-Math.floor(t))*1000);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+','+String(ms).padStart(3,'0');
+}
+
+function downloadSRT(){
+ if(!subtitles.length){alert('ابتدا زیرنویس اضافه کنید');return}
+ const content='\uFEFF'+subtitles.map((s,i)=>
+ (i+1)+'\r\n'+timestamp(s.start)+' --> '+timestamp(s.end)+'\r\n'+s.text
+ ).join('\r\n\r\n');
+
+ const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='MAX-SUBTITLE.srt';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
