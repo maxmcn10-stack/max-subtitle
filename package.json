@@ -1,0 +1,16 @@
+{
+  "name": "max-subtitle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAX SUBTITLE Persian manual subtitle editor",
+  "scripts": {
+    "build": "echo Static web assets ready"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0"
+  }
+}
