@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,7 +6,7 @@
 <title>MAX SUBTITLE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111827;color:white;font-family:Tahoma,Arial;padding:16px}
+body{margin:0;background:#111827;color:white;font-family:Tahoma,Arial;padding:14px}
 h1{text-align:center;color:#39d98a}
 .panel{background:#1f2937;padding:15px;border-radius:14px;margin:14px 0}
 input,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid #475569;font-size:15px}
@@ -18,6 +17,9 @@ video{width:100%;background:black;border-radius:12px}
 #caption{position:absolute;bottom:45px;left:5%;width:90%;text-align:center;font-size:25px;font-weight:bold;color:white;text-shadow:2px 2px 4px black;pointer-events:none}
 .item{background:#374151;padding:12px;margin:8px 0;border-radius:9px}
 .small{background:#475569}
+.delete{background:#b91c1c}
+.time{direction:ltr;text-align:center;font-size:19px;letter-spacing:1px}
+.hint{color:#a7f3d0;font-size:12px}
 </style>
 </head>
 <body>
@@ -32,6 +34,7 @@ video{width:100%;background:black;border-radius:12px}
 <video id="video" controls playsinline></video>
 <div id="caption"></div>
 </div>
+<p id="duration" class="hint">مدت فیلم: هنوز ویدیویی انتخاب نشده</p>
 </div>
 
 <div class="panel">
@@ -39,14 +42,17 @@ video{width:100%;background:black;border-radius:12px}
 <label>متن زیرنویس فارسی</label>
 <textarea id="words" rows="3" placeholder="متن زیرنویس را بنویسید..."></textarea>
 
-<label>زمان شروع (ثانیه)</label>
-<input id="start" type="number" step="0.1" value="0">
+<label>زمان شروع (ساعت:دقیقه:ثانیه)</label>
+<input id="start" class="time" type="text" value="00:00:00.0" placeholder="00:00:00">
 
-<label>زمان پایان (ثانیه)</label>
-<input id="end" type="number" step="0.1" value="3">
+<label>زمان پایان (ساعت:دقیقه:ثانیه)</label>
+<input id="end" class="time" type="text" value="00:00:03.0" placeholder="00:00:03">
 
+<p class="hint">مثال: 01:25:30 یعنی یک ساعت و بیست‌وپنج دقیقه و سی ثانیه</p>
+
+<button onclick="setTime()">ثبت زمان فعلی ویدیو</button>
 <button onclick="addSubtitle()">افزودن زیرنویس</button>
-<button class="small" onclick="setTime()">ثبت زمان فعلی ویدیو</button>
+<button class="small" onclick="cancelEdit()">لغو ویرایش</button>
 </div>
 
 <div class="panel">
@@ -71,7 +77,16 @@ let editIndex=-1;
 
 document.getElementById('file').onchange=e=>{
  const file=e.target.files[0];
- if(file) video.src=URL.createObjectURL(file);
+ if(file){
+  video.src=URL.createObjectURL(file);
+  video.load();
+ }
+};
+
+video.onloadedmetadata=()=>{
+ const d=video.duration;
+ document.getElementById('duration').textContent=
+ 'مدت فیلم: '+formatTime(d);
 };
 
 document.getElementById('size').oninput=e=>{
@@ -82,18 +97,57 @@ document.getElementById('color').oninput=e=>{
  caption.style.color=e.target.value;
 };
 
+// تبدیل ثانیه به ساعت:دقیقه:ثانیه
+function formatTime(t){
+ const h=Math.floor(t/3600);
+ const m=Math.floor((t%3600)/60);
+ const s=Math.floor(t%60);
+ const ms=Math.round((t-Math.floor(t))*10);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+
+ '.'+ms;
+}
+
+// تبدیل ساعت:دقیقه:ثانیه به ثانیه
+function parseTime(value){
+ const v=value.trim().replace(/،/g,'.');
+ const parts=v.split(':');
+
+ if(parts.length!==3) return NaN;
+
+ const h=Number(parts[0]);
+ const m=Number(parts[1]);
+ const s=Number(parts[2]);
+
+ if(!Number.isFinite(h)||!Number.isFinite(m)||!Number.isFinite(s)) return NaN;
+ if(h<0||m<0||m>=60||s<0||s>=60) return NaN;
+
+ return h*3600+m*60+s;
+}
+
 function setTime(){
- document.getElementById('start').value=video.currentTime.toFixed(1);
- document.getElementById('end').value=(video.currentTime+3).toFixed(1);
+ if(!video.src){
+  alert('ابتدا ویدیو انتخاب کنید');
+  return;
+ }
+
+ document.getElementById('start').value=formatTime(video.currentTime);
+ document.getElementById('end').value=formatTime(video.currentTime+3);
 }
 
 function addSubtitle(){
  const text=document.getElementById('words').value.trim();
- const start=Number(document.getElementById('start').value);
- const end=Number(document.getElementById('end').value);
+ const start=parseTime(document.getElementById('start').value);
+ const end=parseTime(document.getElementById('end').value);
 
  if(!text){alert('متن زیرنویس را بنویسید');return}
- if(start<0 || end<=start){alert('زمان پایان باید بیشتر از شروع باشد');return}
+ if(!Number.isFinite(start)||!Number.isFinite(end)){
+  alert('زمان را به شکل ساعت:دقیقه:ثانیه وارد کنید');
+  return;
+ }
+ if(start<0||end<=start){
+  alert('زمان پایان باید بیشتر از زمان شروع باشد');
+  return;
+ }
 
  const item={text,start,end};
 
@@ -121,20 +175,33 @@ function showList(){
  subtitles.forEach((s,i)=>{
   const div=document.createElement('div');
   div.className='item';
+
   const p=document.createElement('p');
-  p.textContent=(i+1)+'. '+s.text+' ('+s.start+' تا '+s.end+' ثانیه)';
+  p.textContent=(i+1)+'. '+s.text+
+   ' | '+formatTime(s.start)+' تا '+formatTime(s.end);
+
+  const play=document.createElement('button');
+  play.className='small';
+  play.textContent='رفتن به زمان زیرنویس';
+  play.onclick=()=>{
+   video.currentTime=s.start;
+   video.pause();
+  };
+
   const edit=document.createElement('button');
   edit.className='small';
   edit.textContent='ویرایش';
   edit.onclick=()=>editSubtitle(i);
+
   const del=document.createElement('button');
-  del.style.background='#b91c1c';
+  del.className='delete';
   del.textContent='حذف';
   del.onclick=()=>{
    subtitles.splice(i,1);
    showList();
   };
-  div.append(p,edit,del);
+
+  div.append(p,play,edit,del);
   list.appendChild(div);
  });
 }
@@ -142,15 +209,22 @@ function showList(){
 function editSubtitle(i){
  const s=subtitles[i];
  document.getElementById('words').value=s.text;
- document.getElementById('start').value=s.start;
- document.getElementById('end').value=s.end;
+ document.getElementById('start').value=formatTime(s.start);
+ document.getElementById('end').value=formatTime(s.end);
  editIndex=i;
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function cancelEdit(){
+ editIndex=-1;
+ document.getElementById('words').value='';
+ document.getElementById('start').value='00:00:00.0';
+ document.getElementById('end').value='00:00:03.0';
+}
+
 video.ontimeupdate=()=>{
  const current=video.currentTime;
- const active=subtitles.find(s=>current>=s.start && current<s.end);
+ const active=subtitles.find(s=>current>=s.start&&current<s.end);
  caption.textContent=active?active.text:'';
 };
 
@@ -158,14 +232,20 @@ function timestamp(t){
  const h=Math.floor(t/3600);
  const m=Math.floor((t%3600)/60);
  const s=Math.floor(t%60);
- const ms=Math.floor((t-Math.floor(t))*1000);
- return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+','+String(ms).padStart(3,'0');
+ const ms=Math.round((t-Math.floor(t))*1000);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+
+ ','+String(ms).padStart(3,'0');
 }
 
 function downloadSRT(){
- if(!subtitles.length){alert('ابتدا زیرنویس اضافه کنید');return}
+ if(!subtitles.length){
+  alert('ابتدا زیرنویس اضافه کنید');
+  return;
+ }
+
  const content='\uFEFF'+subtitles.map((s,i)=>
- (i+1)+'\r\n'+timestamp(s.start)+' --> '+timestamp(s.end)+'\r\n'+s.text
+ (i+1)+'\r\n'+timestamp(s.start)+' --> '+
+ timestamp(s.end)+'\r\n'+s.text
  ).join('\r\n\r\n');
 
  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
@@ -174,7 +254,8 @@ function downloadSRT(){
  a.href=url;
  a.download='MAX-SUBTITLE.srt';
  a.click();
- URL.revokeObjectURL(url);
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 </script>
 </body>
