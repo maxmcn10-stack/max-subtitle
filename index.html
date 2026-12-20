@@ -3,129 +3,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#090909">
 <title>MAX SUBTITLE</title>
 
 <style>
 :root{
- --bg:#050505;
- --panel:#101010;
- --yellow:#ffc900;
- --line:#393939;
- --white:#fff;
+  color-scheme:dark;
+  --bg:#090909;
+  --panel:#151515;
+  --yellow:#ffca05;
+  --muted:#b8b8b8;
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:12px;
- background:var(--bg);color:white;
- font-family:Tahoma,Arial,sans-serif;
+  margin:0;
+  padding:7px;
+  background:var(--bg);
+  color:white;
+  font-family:Tahoma,Arial,sans-serif;
 }
+
 header{
- display:flex;align-items:center;
- justify-content:space-between;
- padding:8px 5px 16px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:52px;
+  background:#090909;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:5px 12px;
+  border-bottom:1px solid #333;
 }
-.brand{font-size:21px;font-weight:bold;color:white}
-.brand span{color:var(--yellow)}
-.creator{font-size:12px;color:#bbb;margin-top:5px}
-.head-icons{display:flex;gap:18px;color:var(--yellow);font-size:27px}
-main{max-width:760px;margin:auto}
+
+h1{
+  color:var(--yellow);
+  font-size:19px;
+  margin:0;
+}
+
+header p{
+  margin:3px 0 0;
+  font-size:10px;
+  color:#ccc;
+}
+
 .panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;
- padding:14px;margin-bottom:14px;
+  background:var(--panel);
+  border:1px solid #393939;
+  border-radius:17px;
+  padding:12px;
+  margin:10px 0;
 }
-h2{font-size:16px;color:var(--yellow);margin:0 0 14px}
-label{display:block;color:#bbb;font-size:13px;margin:10px 0 7px}
-button,input,textarea,select{font:inherit}
-button{
- border:0;border-radius:11px;
- padding:13px;background:var(--yellow);
- color:#111;font-weight:bold;cursor:pointer;
+
+h2{
+  color:var(--yellow);
+  font-size:15px;
+  margin:0 0 10px;
 }
-button:active{opacity:.8}
-input[type=file]{width:100%;color:#bbb;font-size:12px}
-.video-box{position:relative;background:#000;border-radius:12px;overflow:hidden}
-video{width:100%;max-height:300px;display:block;background:#000}
+
+label{
+  display:block;
+  color:#aaa;
+  font-size:11px;
+  margin:5px 0;
+}
+
+input,textarea,select,button{
+  font:inherit;
+}
+
+input[type=file]{
+  width:100%;
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+/* پلیر همیشه قابل مشاهده */
+
+.video-panel{
+  position:sticky;
+  top:54px;
+  z-index:30;
+  background:#111;
+  box-shadow:0 5px 15px #000;
+}
+
+.preview{
+  position:relative;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+video{
+  width:100%;
+  height:25vh;
+  min-height:145px;
+  max-height:235px;
+  display:block;
+  object-fit:contain;
+  background:#000;
+}
+
 #caption{
- position:absolute;bottom:15%;left:5%;width:90%;
- text-align:center;font-size:25px;font-weight:bold;
- color:white;text-shadow:2px 2px 5px #000;
- pointer-events:none;line-height:1.6;
+  position:absolute;
+  bottom:38px;
+  left:5%;
+  width:90%;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  color:white;
+  text-shadow:2px 2px 5px black;
+  pointer-events:none;
 }
-.player-tools{
- display:grid;grid-template-columns:repeat(5,1fr);
- gap:7px;margin:12px 0;
+
+.video-info{
+  text-align:center;
+  padding:6px;
+  color:var(--yellow);
+  font-size:11px;
 }
-.player-tools button{
- height:48px;padding:0;
- background:#303030;color:white;font-size:21px;
+
+/* زمان بندی */
+
+.time-panel{
+  padding:12px;
 }
-.player-tools .main{background:var(--yellow);color:#111}
-.timeline{display:flex;align-items:center;gap:8px;direction:ltr}
-.timeline span{font-size:11px;color:#bbb;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--yellow)}
-.time-now{
- text-align:center;color:var(--yellow);
- direction:ltr;font-size:13px;margin:12px 0;
+
+.time-title{
+  color:var(--yellow);
+  font-size:16px;
+  margin-bottom:12px;
 }
-.time-labels,.time-row{
- display:grid;
- grid-template-columns:1fr 1fr 1fr 1fr 36px;
- gap:5px;align-items:center;
+
+.time-heading{
+  display:grid;
+  grid-template-columns:repeat(4,1fr) 42px;
+  direction:ltr;
+  gap:5px;
+  margin-bottom:5px;
+  text-align:center;
+  color:var(--yellow);
+  font-size:10px;
 }
-.time-labels{
- text-align:center;color:var(--yellow);
- font-size:11px;margin:10px 0 6px;
+
+.time-row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr)) 42px;
+  direction:ltr;
+  gap:5px;
+  align-items:center;
+  margin-bottom:12px;
 }
-.time-row{direction:ltr;margin-bottom:13px}
+
 .time-row input{
- width:100%;min-width:0;height:47px;
- background:#f7f7f7;color:#111;
- border:0;border-radius:9px;
- text-align:center;font-size:17px;
- padding:3px;
+  width:100%;
+  min-width:0;
+  height:43px;
+  background:#f5f5f5;
+  color:#111;
+  border:0;
+  border-radius:10px;
+  text-align:center;
+  font-size:15px;
+  font-weight:bold;
+  padding:3px;
+  direction:ltr;
 }
-.arrow{height:46px;padding:0;font-size:22px}
-.time-title{text-align:center;color:#ddd;font-size:13px;margin:10px}
-textarea{
- width:100%;min-height:90px;
- resize:vertical;background:#090909;
- border:1px solid #555;border-radius:12px;
- color:white;padding:13px;font-size:16px;
- line-height:1.8;
+
+.time-row button{
+  height:43px;
+  padding:0;
+  border-radius:12px;
+  font-size:24px;
+  background:var(--yellow);
+  color:#111;
 }
-textarea::placeholder{color:#888}
-.full{width:100%;margin-top:11px;min-height:53px;font-size:17px}
-.outline{
- background:#080808;color:var(--yellow);
- border:2px solid var(--yellow);
+
+.time-caption{
+  color:#bbb;
+  font-size:12px;
+  margin:5px 0 7px;
 }
-.status{color:var(--yellow);font-size:12px;line-height:2;margin-top:9px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sub-item{
- background:#080808;border:1px solid #383838;
- border-radius:12px;padding:12px;margin:9px 0;
+
+/* کادر نوشتن کوچک */
+
+.text-box{
+  margin-top:10px;
 }
-.sub-item p{line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.meta{direction:ltr;color:var(--yellow);font-size:12px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.actions button{font-size:12px;padding:10px 3px}
-.secondary{background:#333;color:white}
-.danger{background:#922b36;color:white}
-.empty{text-align:center;color:#999;padding:15px}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.settings input,.settings select{
- width:100%;padding:10px;
- background:#080808;color:white;border:1px solid #555;border-radius:8px;
+
+#words{
+  width:100%;
+  height:55px;
+  min-height:55px;
+  max-height:70px;
+  resize:none;
+  background:#090909;
+  color:white;
+  border:2px solid var(--yellow);
+  border-radius:13px;
+  padding:9px 11px;
+  font-size:14px;
+  line-height:1.6;
 }
-.hint{font-size:11px;color:#999;line-height:1.8}
-footer{text-align:center;color:#777;font-size:11px;padding:15px}
-@media(max-width:370px){
- .time-row{gap:3px;grid-template-columns:1fr 1fr 1fr 1fr 30px}
- .time-row input{font-size:14px}
- .time-labels{font-size:9px}
+
+#words:focus{
+  outline:1px solid white;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px;
+  background:var(--yellow);
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:#303030;
+  color:white;
+}
+
+button.danger{
+  background:#a92d3b;
+  color:white;
+}
+
+button.full{
+  width:100%;
+  margin-top:8px;
+}
+
+#saveSubtitle{
+  height:48px;
+  font-size:16px;
+}
+
+#status{
+  color:#8ef0c0;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:7px;
+}
+
+.grid2,.toolbar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.item{
+  background:#242018;
+  padding:11px;
+  border-radius:10px;
+  margin:9px 0;
+}
+
+.item p{
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.meta{
+  direction:ltr;
+  color:#b9c9da;
+  font-size:12px;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:8px;
+}
+
+.actions button{
+  font-size:12px;
+  padding:9px 3px;
+}
+
+.empty{
+  text-align:center;
+  color:#aaa;
+  padding:15px;
+}
+
+input[type=range],input[type=color]{
+  width:100%;
+  accent-color:var(--yellow);
+}
+
+textarea,input[type=text],select{
+  font-family:Tahoma,Arial;
+}
+
+footer{
+  text-align:center;
+  color:#888;
+  padding:15px;
+  font-size:11px;
+}
+
+@media(max-width:380px){
+  body{padding:5px}
+  .time-row{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr)) 38px}
+  .time-heading{gap:3px;grid-template-columns:repeat(4,1fr) 38px}
+  .time-row input{height:39px;font-size:13px}
+  .time-row button{height:39px}
+  video{height:22vh;min-height:130px}
+  #words{height:50px;min-height:50px}
 }
 </style>
 </head>
@@ -133,649 +325,893 @@ footer{text-align:center;color:#777;font-size:11px;padding:15px}
 <body>
 
 <header>
- <div>
-  <div class="brand"><span>MAX</span> SUBTITLE</div>
-  <div class="creator">سازنده: رسول حسین پور</div>
- </div>
- <div class="head-icons">
-  <span>⚙</span>
-  <span>▰</span>
- </div>
+  <div>
+    <h1>MAX SUBTITLE</h1>
+    <p>سازنده: رسول حسین پور</p>
+  </div>
+  <div style="color:#ffca05;font-size:22px">✦</div>
 </header>
 
-<main>
+<!-- پلیر ویدیو -->
 
-<section class="panel">
- <h2>۱. پخش فیلم</h2>
+<section class="panel video-panel">
 
- <input type="file" id="file" accept="video/*">
+  <h2>۱. پخش ویدیو</h2>
 
- <div class="video-box">
-  <video id="video" playsinline></video>
-  <div id="caption"></div>
- </div>
+  <input type="file" id="file" accept="video/*">
 
- <div class="player-tools">
-  <button id="backStart">|◀</button>
-  <button id="back5">◀◀</button>
-  <button class="main" id="playPause">▶</button>
-  <button id="forward5">▶▶</button>
-  <button id="toEnd">▶|</button>
- </div>
-
- <div class="timeline">
-  <span id="elapsed">00:00</span>
-  <input id="seek" type="range" min="0" max="1000" value="0">
-  <span id="total">00:00</span>
- </div>
-
- <div class="time-now" id="currentTime">
-  00:00:00,000 / 00:00:00,000
- </div>
-</section>
-
-<section class="panel">
- <h2>۲. زمان‌بندی زیرنویس</h2>
-
- <div class="time-title">شروع در بالا و پایان در پایین</div>
-
- <div class="time-labels">
-  <span>میلی ثانیه</span>
-  <span>ثانیه</span>
-  <span>دقیقه</span>
-  <span>ساعت</span>
-  <span></span>
- </div>
-
- <div class="time-row">
-  <input id="sMs" value="000" maxlength="3" inputmode="numeric">
-  <input id="sSec" value="00" maxlength="2" inputmode="numeric">
-  <input id="sMin" value="00" maxlength="2" inputmode="numeric">
-  <input id="sHour" value="00" maxlength="2" inputmode="numeric">
-  <button class="arrow" id="markStart">➜</button>
- </div>
-
- <div class="time-title">زمان پایان</div>
-
- <div class="time-row">
-  <input id="eMs" value="000" maxlength="3" inputmode="numeric">
-  <input id="eSec" value="03" maxlength="2" inputmode="numeric">
-  <input id="eMin" value="00" maxlength="2" inputmode="numeric">
-  <input id="eHour" value="00" maxlength="2" inputmode="numeric">
-  <button class="arrow" id="markEnd">➜</button>
- </div>
-
- <label>متن زیرنویس</label>
- <textarea id="words" placeholder="متن زیرنویس را اینجا بنویسید..."></textarea>
-
- <button class="full" id="saveSubtitle">＋ افزودن زیرنویس</button>
- <button class="full secondary" id="cancelEdit" hidden>لغو ویرایش</button>
-
- <div class="status" id="status"></div>
-</section>
-
-<section class="panel">
- <h2>۳. فهرست زیرنویس‌ها</h2>
- <div id="count" class="hint">۰ زیرنویس</div>
- <div id="list"><div class="empty">هنوز زیرنویسی اضافه نشده است.</div></div>
-</section>
-
-<section class="panel">
- <h2>۴. تنظیمات نوشته</h2>
- <div class="settings">
-  <div>
-   <label>اندازه نوشته</label>
-   <input type="number" id="size" value="25" min="14" max="60">
+  <div class="preview">
+    <video id="video" controls playsinline></video>
+    <div id="caption"></div>
   </div>
-  <div>
-   <label>رنگ نوشته</label>
-   <input type="color" id="color" value="#ffffff">
+
+  <div class="video-info" id="duration">
+    مدت فیلم: انتخاب نشده
   </div>
-  <div>
-   <label>فونت</label>
-   <select id="font">
-    <option value="Tahoma">Tahoma</option>
-    <option value="Arial">Arial</option>
-    <option value="sans-serif">پیش‌فرض</option>
-   </select>
-  </div>
- </div>
+
 </section>
+
+<!-- زمان بندی و تایپ -->
+
+<section class="panel time-panel">
+
+  <div class="time-title">۲. زمان‌بندی زیرنویس</div>
+
+  <div class="time-caption">زمان شروع</div>
+
+  <div class="time-heading">
+    <span>ساعت</span>
+    <span>دقیقه</span>
+    <span>ثانیه</span>
+    <span>میلی ثانیه</span>
+    <span></span>
+  </div>
+
+  <div class="time-row">
+
+    <input id="sh" type="text" inputmode="numeric"
+      maxlength="3" value="000" aria-label="ساعت شروع">
+
+    <input id="sm" type="text" inputmode="numeric"
+      maxlength="2" value="00" aria-label="دقیقه شروع">
+
+    <input id="ss" type="text" inputmode="numeric"
+      maxlength="2" value="00" aria-label="ثانیه شروع">
+
+    <input id="sms" type="text" inputmode="numeric"
+      maxlength="3" value="000" aria-label="میلی ثانیه شروع">
+
+    <button id="markStart" title="ثبت زمان شروع">➜</button>
+
+  </div>
+
+  <div class="time-caption">زمان پایان</div>
+
+  <div class="time-row">
+
+    <input id="eh" type="text" inputmode="numeric"
+      maxlength="3" value="000" aria-label="ساعت پایان">
+
+    <input id="em" type="text" inputmode="numeric"
+      maxlength="2" value="00" aria-label="دقیقه پایان">
+
+    <input id="es" type="text" inputmode="numeric"
+      maxlength="2" value="03" aria-label="ثانیه پایان">
+
+    <input id="ems" type="text" inputmode="numeric"
+      maxlength="3" value="000" aria-label="میلی ثانیه پایان">
+
+    <button id="markEnd" title="ثبت زمان پایان">➜</button>
+
+  </div>
+
+  <!-- فیلدهای اصلی زمان برای حفظ سازگاری برنامه -->
+
+  <input id="start" type="hidden" value="00:00:00.000">
+  <input id="end" type="hidden" value="00:00:03.000">
+
+  <div class="text-box">
+
+    <label>متن زیرنویس</label>
+
+    <textarea id="words"
+      placeholder="متن زیرنویس را اینجا بنویسید..."></textarea>
+
+  </div>
+
+  <button class="full" id="saveSubtitle">
+    ＋ افزودن زیرنویس
+  </button>
+
+  <button class="full secondary" id="cancelEdit" hidden>
+    لغو ویرایش
+  </button>
+
+  <div id="status" role="status"></div>
+
+</section>
+
+<!-- تنظیمات ظاهر -->
 
 <section class="panel">
- <h2>۵. ذخیره فایل‌ها</h2>
 
- <button class="full" id="exportSrt">ذخیره زیرنویس SRT</button>
- <button class="full" id="exportVtt">ذخیره زیرنویس VTT</button>
+  <h2>۳. تنظیم ظاهر</h2>
 
- <div class="grid2">
-  <button class="full secondary" id="saveProject">ذخیره پروژه</button>
-  <button class="full secondary" id="openProject">بازکردن پروژه</button>
- </div>
+  <label>
+    اندازه نوشته:
+    <span id="sizeValue">25</span> پیکسل
+  </label>
 
- <input type="file" id="projectFile" accept=".json" hidden>
+  <input type="range" id="size" min="14" max="60" value="25">
 
- <p class="hint">
- فایل‌ها در مسیر قبلی MAX SUBTITLE ذخیره می‌شوند.
- برای بازکردن پروژه، ویدیو را جداگانه انتخاب کنید.
- </p>
+  <div class="grid2">
+
+    <div>
+      <label>رنگ نوشته</label>
+      <input type="color" id="color" value="#ffffff">
+    </div>
+
+    <div>
+      <label>فونت</label>
+      <select id="font">
+        <option value="Tahoma">Tahoma</option>
+        <option value="Arial">Arial</option>
+        <option value="sans-serif">پیش‌فرض</option>
+      </select>
+    </div>
+
+  </div>
+
 </section>
 
-</main>
+<!-- فهرست زیرنویس ها -->
+
+<section class="panel">
+
+  <h2>۴. فهرست زیرنویس‌ها</h2>
+
+  <p id="count" class="time-caption">۰ زیرنویس</p>
+
+  <div id="list">
+    <div class="empty">هنوز زیرنویسی اضافه نشده است.</div>
+  </div>
+
+  <div class="toolbar">
+    <button id="exportSrt">دریافت SRT</button>
+    <button id="exportVtt" class="secondary">دریافت VTT</button>
+  </div>
+
+</section>
+
+<!-- ذخیره پروژه -->
+
+<section class="panel">
+
+  <h2>۵. ذخیره و بازکردن پروژه</h2>
+
+  <p class="time-caption">
+    پروژه شامل متن‌ها و زمان‌بندی و تنظیمات است.
+    ویدیو جداگانه انتخاب می‌شود.
+  </p>
+
+  <div class="toolbar">
+    <button id="saveProject">ذخیره پروژه</button>
+    <button id="openProject" class="secondary">بازکردن پروژه</button>
+  </div>
+
+  <input type="file" id="projectFile"
+    accept=".json,application/json" hidden>
+
+</section>
 
 <footer>
-MAX SUBTITLE · سازنده: رسول حسین پور
+  MAX SUBTITLE · نسخه اندروید
+  <br>
+  سازنده: رسول حسین پور
 </footer>
 
 <script>
+
 const $=id=>document.getElementById(id);
+
 const video=$('video');
+const caption=$('caption');
 
 let subtitles=[];
 let editIndex=-1;
 let videoUrl=null;
 
+/* پیام وضعیت */
+
 function message(t){
- $('status').textContent=t;
+  $('status').textContent=t;
 }
 
-function digits(v){
- return String(v)
- .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
- .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
- .replace(/\D/g,'');
+/* تبدیل اعداد فارسی و عربی */
+
+function normalizeDigits(v){
+  return String(v)
+    .replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/،/g,'.')
+    .replace(/٫/g,'.')
+    .trim();
 }
 
-function pad(n,len=2){
- return String(n).padStart(len,'0');
+/* ساخت زمان */
+
+function formatTime(t){
+
+  if(!Number.isFinite(t)||t<0)t=0;
+
+  const totalMs=Math.round(t*1000);
+
+  const h=Math.floor(totalMs/3600000);
+  const m=Math.floor(totalMs%3600000/60000);
+  const s=Math.floor(totalMs%60000/1000);
+  const ms=totalMs%1000;
+
+  return [
+    String(h).padStart(3,'0'),
+    String(m).padStart(2,'0'),
+    String(s).padStart(2,'0')
+  ].join(':')+'.'+String(ms).padStart(3,'0');
 }
 
-function getTime(prefix){
- let h=Number(digits($(prefix+'Hour').value)||0);
- let m=Number(digits($(prefix+'Min').value)||0);
- let s=Number(digits($(prefix+'Sec').value)||0);
- let ms=Number(digits($(prefix+'Ms').value)||0);
+/* تبدیل زمان به ثانیه */
 
- if(m>59||s>59||ms>999)return NaN;
+function parseTime(value){
 
- return h*3600+m*60+s+ms/1000;
+  const p=normalizeDigits(value).split(':');
+
+  if(p.length!==3)return NaN;
+
+  const h=Number(p[0]);
+  const m=Number(p[1]);
+  const s=Number(p[2]);
+
+  if(![h,m,s].every(Number.isFinite))return NaN;
+
+  if(h<0||m<0||m>=60||s<0||s>=60)return NaN;
+
+  return h*3600+m*60+s;
 }
 
-function setTime(prefix,t){
- t=Math.max(0,Number(t)||0);
+/* نمایش زمان در چهار کادر */
 
- let total=Math.round(t*1000);
- let h=Math.floor(total/3600000);
- let m=Math.floor(total%3600000/60000);
- let s=Math.floor(total%60000/1000);
- let ms=total%1000;
+function fillTimeFields(prefix,value){
 
- $(prefix+'Hour').value=pad(h);
- $(prefix+'Min').value=pad(m);
- $(prefix+'Sec').value=pad(s);
- $(prefix+'Ms').value=pad(ms,3);
+  const t=formatTime(value).split(/[:.]/);
+
+  $(prefix+'h').value=t[0];
+  $(prefix+'m').value=t[1];
+  $(prefix+'s').value=t[2];
+  $(prefix+'ms').value=t[3];
 }
 
-function stamp(t,comma=true){
- let total=Math.round(t*1000);
- let h=Math.floor(total/3600000);
- let m=Math.floor(total%3600000/60000);
- let s=Math.floor(total%60000/1000);
- let ms=total%1000;
+/* خواندن چهار کادر زمان */
 
- return pad(h)+':'+pad(m)+':'+pad(s)+
- (comma?',':'.')+pad(ms,3);
-}
+function syncTimeFields(prefix){
 
-function short(t){
- t=Math.max(0,t||0);
- return pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
-}
+  const h=normalizeDigits($(prefix+'h').value);
+  const m=normalizeDigits($(prefix+'m').value);
+  const s=normalizeDigits($(prefix+'s').value);
+  const ms=normalizeDigits($(prefix+'ms').value);
 
-function askName(def,ext){
- let n=prompt('نام فایل را وارد کنید:',def.replace(/\.[^.]+$/,''));
+  const fields=[h,m,s,ms];
 
- if(n===null)return null;
-
- n=n.trim().replace(/[\\/:*?"<>|]/g,'-');
-
- if(!n)return null;
-
- if(!n.toLowerCase().endsWith(ext))n+=ext;
-
- return n;
-}
-
-/* ذخیره در همان پوشه قبلی اندروید */
-async function saveFile(name,content,type){
-
- try{
-  const cap=window.Capacitor;
-  const fs=cap&&cap.Plugins&&cap.Plugins.Filesystem;
-
-  if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
-
-   if(!fs)throw new Error('افزونه ذخیره‌سازی در دسترس نیست.');
-
-   await fs.mkdir({
-    path:'MAX SUBTITLE',
-    directory:'DOCUMENTS',
-    recursive:true
-   }).catch(()=>{});
-
-   await fs.writeFile({
-    path:'MAX SUBTITLE/'+name,
-    data:content,
-    directory:'DOCUMENTS',
-    encoding:'utf8',
-    recursive:true
-   });
-
-   message('فایل در پوشه MAX SUBTITLE ذخیره شد.');
-   return true;
+  if(!fields.every(x=>/^\d+$/.test(x))){
+    $(prefix==='s'?'start':'end').value='';
+    return;
   }
 
-  const blob=new Blob(['\uFEFF',content],{type:type});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
+  const H=Number(h);
+  const M=Number(m);
+  const S=Number(s);
+  const MS=Number(ms);
 
-  a.href=url;
-  a.download=name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  if(M>=60||S>=60||MS>=1000||H<0){
+    $(prefix==='s'?'start':'end').value='';
+    return;
+  }
 
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const result=
+    String(H).padStart(2,'0')+':'+
+    String(M).padStart(2,'0')+':'+
+    String(S).padStart(2,'0')+'.'+
+    String(MS).padStart(3,'0');
 
-  message('درخواست دانلود ارسال شد.');
-  return true;
-
- }catch(e){
-  message('ذخیره انجام نشد: '+e.message);
-  return false;
- }
+  $(prefix==='s'?'start':'end').value=result;
 }
 
-/* انتخاب فیلم */
-$('file').onchange=e=>{
+/* اتصال کادرها به زمان اصلی */
 
- const f=e.target.files&&e.target.files[0];
- if(!f)return;
+['sh','sm','ss','sms'].forEach(id=>{
+  $(id).addEventListener('input',()=>{
+    syncTimeFields('s');
+  });
+});
 
- if(videoUrl)URL.revokeObjectURL(videoUrl);
+['eh','em','es','ems'].forEach(id=>{
+  $(id).addEventListener('input',()=>{
+    syncTimeFields('e');
+  });
+});
 
- videoUrl=URL.createObjectURL(f);
- video.src=videoUrl;
- video.load();
+/* فرمت خروجی SRT و VTT */
 
- message('ویدیو انتخاب شد.');
-};
+function stamp(t,comma=true){
 
-video.onloadedmetadata=updateTime;
+  const totalMs=Math.round(t*1000);
 
-function updateTime(){
+  const h=Math.floor(totalMs/3600000);
+  const m=Math.floor(totalMs%3600000/60000);
+  const s=Math.floor(totalMs%60000/1000);
+  const ms=totalMs%1000;
 
- let t=video.currentTime||0;
- let d=video.duration||0;
-
- $('elapsed').textContent=short(t);
- $('total').textContent=short(d);
-
- $('seek').value=d?Math.round(t/d*1000):0;
-
- $('currentTime').textContent=
- stamp(t)+' / '+stamp(d);
+  return [
+    String(h).padStart(2,'0'),
+    String(m).padStart(2,'0'),
+    String(s).padStart(2,'0')
+  ].join(':')+(comma?',':'.')+String(ms).padStart(3,'0');
 }
 
-video.ontimeupdate=()=>{
+/* نام فایل */
 
- updateTime();
+function askFileName(defaultName,extension){
 
- const active=subtitles.find(s=>
- video.currentTime>=s.start &&
- video.currentTime<s.end
- );
+  const base=defaultName.replace(/\.[^.]+$/,'');
 
- $('caption').textContent=active?active.text:'';
-};
+  const entered=window.prompt(
+    'نام فایل را وارد کنید:',
+    base
+  );
 
-/* کنترل فیلم */
-$('playPause').onclick=()=>{
+  if(entered===null)return null;
 
- if(!video.src){
-  message('ابتدا فیلم را انتخاب کنید.');
-  return;
- }
+  let clean=entered.trim()
+    .replace(/[\\/:*?"<>|]/g,'-')
+    .replace(/\s+/g,' ');
 
- if(video.paused)video.play();
- else video.pause();
-};
+  if(!clean)return null;
 
-video.onplay=()=>$('playPause').textContent='Ⅱ';
-video.onpause=()=>$('playPause').textContent='▶';
+  if(!clean.toLowerCase().endsWith(extension)){
+    clean+=extension;
+  }
 
-$('backStart').onclick=()=>video.currentTime=0;
+  return clean;
+}
 
-$('back5').onclick=()=>{
- video.currentTime=Math.max(0,video.currentTime-5);
-};
+/* ذخیره فایل در پوشه قبلی */
 
-$('forward5').onclick=()=>{
- video.currentTime=Math.min(
- video.duration||Infinity,
- video.currentTime+5
- );
-};
+async function saveFile(name,content,type){
 
-$('toEnd').onclick=()=>{
- if(video.duration)video.currentTime=video.duration;
-};
+  try{
 
-$('seek').oninput=()=>{
- if(video.duration){
-  video.currentTime=video.duration*
-  Number($('seek').value)/1000;
- }
-};
+    const cap=window.Capacitor;
+    const fs=cap&&cap.Plugins&&cap.Plugins.Filesystem;
 
-/* ثبت زمان شروع و پایان */
+    if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
+
+      if(!fs)throw new Error('افزونه ذخیره‌سازی در دسترس نیست.');
+
+      await fs.mkdir({
+        path:'MAX SUBTITLE',
+        directory:'DOCUMENTS',
+        recursive:true
+      }).catch(()=>{});
+
+      await fs.writeFile({
+        path:'MAX SUBTITLE/'+name,
+        data:content,
+        directory:'DOCUMENTS',
+        encoding:'utf8',
+        recursive:true
+      });
+
+      message('فایل با موفقیت در پوشه اسناد MAX SUBTITLE ذخیره شد.');
+
+      return true;
+    }
+
+    const blob=new Blob(['\uFEFF',content],{type:type});
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=name;
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+    message('درخواست دانلود فایل ارسال شد. پوشه دانلودها را بررسی کنید.');
+
+    return true;
+
+  }catch(e){
+
+    console.error(e);
+
+    message('ذخیره انجام نشد: '+(e.message||'خطای نامشخص'));
+
+    return false;
+  }
+}
+
+/* انتخاب ویدیو */
+
+$('file').addEventListener('change',e=>{
+
+  const f=e.target.files&&e.target.files[0];
+
+  if(!f)return;
+
+  if(videoUrl)URL.revokeObjectURL(videoUrl);
+
+  videoUrl=URL.createObjectURL(f);
+
+  video.src=videoUrl;
+  video.load();
+
+  message('ویدیو انتخاب شد.');
+});
+
+video.addEventListener('loadedmetadata',()=>{
+
+  $('duration').textContent=
+    'مدت فیلم: '+formatTime(video.duration);
+
+});
+
+/* ثبت شروع */
+
 $('markStart').onclick=()=>{
 
- if(!video.src){
-  message('ابتدا ویدیو را انتخاب کنید.');
-  return;
- }
+  if(!video.src){
+    message('ابتدا ویدیو را انتخاب کنید.');
+    return;
+  }
 
- setTime('s',video.currentTime);
+  const t=video.currentTime;
 
- if(getTime('e')<=video.currentTime){
-  setTime('e',Math.min(
-   video.duration||video.currentTime+3,
-   video.currentTime+3
-  ));
- }
+  $('start').value=formatTime(t);
+  fillTimeFields('s',t);
 
- message('زمان شروع ثبت شد.');
+  const end=Math.min(
+    video.duration||t+3,
+    t+3
+  );
+
+  $('end').value=formatTime(end);
+  fillTimeFields('e',end);
+
 };
+
+/* ثبت پایان */
 
 $('markEnd').onclick=()=>{
 
- if(!video.src){
-  message('ابتدا ویدیو را انتخاب کنید.');
-  return;
- }
+  if(!video.src){
+    message('ابتدا ویدیو را انتخاب کنید.');
+    return;
+  }
 
- setTime('e',video.currentTime);
+  const t=video.currentTime;
 
- message('زمان پایان ثبت شد.');
+  $('end').value=formatTime(t);
+  fillTimeFields('e',t);
+
 };
 
-/* افزودن زیرنویس */
+/* تنظیمات ظاهر */
+
+$('size').oninput=e=>{
+
+  caption.style.fontSize=e.target.value+'px';
+
+  $('sizeValue').textContent=e.target.value;
+
+};
+
+$('color').oninput=e=>{
+  caption.style.color=e.target.value;
+};
+
+$('font').onchange=e=>{
+  caption.style.fontFamily=e.target.value;
+};
+
+/* افزودن یا ویرایش زیرنویس */
+
 $('saveSubtitle').onclick=()=>{
 
- const text=$('words').value.trim();
- const start=getTime('s');
- const end=getTime('e');
+  syncTimeFields('s');
+  syncTimeFields('e');
 
- if(!text){
-  message('متن زیرنویس را وارد کنید.');
-  return;
- }
+  const text=$('words').value.trim();
 
- if(!Number.isFinite(start)||!Number.isFinite(end)){
-  message('زمان واردشده معتبر نیست.');
-  return;
- }
+  const start=parseTime($('start').value);
+  const end=parseTime($('end').value);
 
- if(end<=start){
-  message('زمان پایان باید بعد از شروع باشد.');
-  return;
- }
+  if(!text){
+    message('متن زیرنویس را وارد کنید.');
+    return;
+  }
 
- if(video.duration&&end>video.duration+.05){
-  message('زمان پایان از مدت فیلم بیشتر است.');
-  return;
- }
+  if(!Number.isFinite(start)||!Number.isFinite(end)){
+    message('زمان واردشده معتبر نیست.');
+    return;
+  }
 
- const item={text,start,end};
+  if(end<=start){
+    message('زمان پایان باید بعد از شروع باشد.');
+    return;
+  }
 
- if(editIndex>=0)subtitles[editIndex]=item;
- else subtitles.push(item);
+  if(video.duration&&end>video.duration+0.05){
+    message('زمان پایان از مدت ویدیو بیشتر است.');
+    return;
+  }
 
- subtitles.sort((a,b)=>a.start-b.start);
+  const item={
+    text:text,
+    start:start,
+    end:end
+  };
 
- editIndex=-1;
- $('words').value='';
- $('saveSubtitle').textContent='＋ افزودن زیرنویس';
- $('cancelEdit').hidden=true;
+  if(editIndex>=0){
+    subtitles[editIndex]=item;
+  }else{
+    subtitles.push(item);
+  }
 
- renderList();
- message('زیرنویس ثبت شد.');
+  subtitles.sort((a,b)=>a.start-b.start);
+
+  editIndex=-1;
+
+  $('words').value='';
+
+  $('saveSubtitle').textContent='＋ افزودن زیرنویس';
+
+  $('cancelEdit').hidden=true;
+
+  renderList();
+
+  message('زیرنویس ثبت شد.');
+
 };
+
+/* لغو ویرایش */
 
 $('cancelEdit').onclick=()=>{
 
- editIndex=-1;
- $('words').value='';
+  editIndex=-1;
 
- setTime('s',0);
- setTime('e',3);
+  $('words').value='';
 
- $('saveSubtitle').textContent='＋ افزودن زیرنویس';
- $('cancelEdit').hidden=true;
+  $('start').value='00:00:00.000';
+  $('end').value='00:00:03.000';
 
- message('ویرایش لغو شد.');
+  fillTimeFields('s',0);
+  fillTimeFields('e',3);
+
+  $('saveSubtitle').textContent='＋ افزودن زیرنویس';
+
+  $('cancelEdit').hidden=true;
+
+  message('ویرایش لغو شد.');
+
 };
 
-/* نمایش فهرست */
+/* ساخت دکمه های فهرست */
+
 function makeButton(label,cls,fn){
 
- const b=document.createElement('button');
- b.textContent=label;
- b.className=cls;
- b.onclick=fn;
+  const b=document.createElement('button');
 
- return b;
+  b.textContent=label;
+  b.className=cls;
+  b.onclick=fn;
+
+  return b;
 }
+
+/* نمایش فهرست */
 
 function renderList(){
 
- $('count').textContent=subtitles.length+' زیرنویس';
+  $('count').textContent=subtitles.length+' زیرنویس';
 
- const list=$('list');
- list.replaceChildren();
+  const list=$('list');
 
- if(!subtitles.length){
+  list.replaceChildren();
 
-  const empty=document.createElement('div');
-  empty.className='empty';
-  empty.textContent='هنوز زیرنویسی اضافه نشده است.';
+  if(!subtitles.length){
 
-  list.append(empty);
-  return;
- }
+    const empty=document.createElement('div');
 
- subtitles.forEach((s,i)=>{
+    empty.className='empty';
+    empty.textContent='هنوز زیرنویسی اضافه نشده است.';
 
-  const box=document.createElement('div');
-  box.className='sub-item';
+    list.append(empty);
 
-  const p=document.createElement('p');
-  p.textContent=(i+1)+'. '+s.text;
+    return;
+  }
 
-  const meta=document.createElement('div');
-  meta.className='meta';
-  meta.textContent=stamp(s.start)+' → '+stamp(s.end);
+  subtitles.forEach((s,i)=>{
 
-  const actions=document.createElement('div');
-  actions.className='actions';
+    const div=document.createElement('div');
 
-  actions.append(
+    div.className='item';
 
-   makeButton('پخش','secondary',()=>{
-    if(video.src){
-     video.currentTime=s.start;
-     video.play();
-    }else{
-     message('ابتدا ویدیو را انتخاب کنید.');
-    }
-   }),
+    const p=document.createElement('p');
 
-   makeButton('ویرایش','secondary',()=>{
-    editIndex=i;
-    $('words').value=s.text;
+    p.textContent=(i+1)+'. '+s.text;
 
-    setTime('s',s.start);
-    setTime('e',s.end);
+    const meta=document.createElement('div');
 
-    $('saveSubtitle').textContent='ذخیره تغییرات';
-    $('cancelEdit').hidden=false;
+    meta.className='meta';
 
-    $('words').focus();
-   }),
+    meta.textContent=
+      formatTime(s.start)+' → '+formatTime(s.end);
 
-   makeButton('حذف','danger',()=>{
-    subtitles.splice(i,1);
-    editIndex=-1;
-    renderList();
-   })
+    const actions=document.createElement('div');
+
+    actions.className='actions';
+
+    actions.append(
+
+      makeButton('پخش','secondary',()=>{
+
+        if(video.src){
+          video.currentTime=s.start;
+          video.play();
+        }else{
+          message('ابتدا ویدیو را انتخاب کنید.');
+        }
+
+      }),
+
+      makeButton('ویرایش','secondary',()=>{
+
+        editIndex=i;
+
+        $('words').value=s.text;
+
+        $('start').value=formatTime(s.start);
+        $('end').value=formatTime(s.end);
+
+        fillTimeFields('s',s.start);
+        fillTimeFields('e',s.end);
+
+        $('saveSubtitle').textContent='ذخیره تغییرات';
+
+        $('cancelEdit').hidden=false;
+
+        $('words').focus();
+
+      }),
+
+      makeButton('حذف','danger',()=>{
+
+        subtitles.splice(i,1);
+
+        editIndex=-1;
+
+        renderList();
+
+      })
+
+    );
+
+    div.append(p,meta,actions);
+
+    list.append(div);
+
+  });
+
+}
+
+/* نمایش خودکار متن هنگام پخش */
+
+video.addEventListener('timeupdate',()=>{
+
+  const active=subtitles.find(s=>
+    video.currentTime>=s.start&&
+    video.currentTime<s.end
   );
 
-  box.append(p,meta,actions);
-  list.append(box);
- });
-}
+  caption.textContent=active?active.text:'';
 
-/* تنظیم ظاهر زیرنویس */
-function applyStyle(){
-
- $('caption').style.fontSize=
- Math.max(14,Math.min(60,Number($('size').value)||25))+'px';
-
- $('caption').style.color=$('color').value;
- $('caption').style.fontFamily=$('font').value;
-}
-
-$('size').oninput=applyStyle;
-$('color').oninput=applyStyle;
-$('font').onchange=applyStyle;
+});
 
 /* خروجی SRT */
+
 $('exportSrt').onclick=async()=>{
 
- if(!subtitles.length){
-  message('ابتدا زیرنویس اضافه کنید.');
-  return;
- }
+  if(!subtitles.length){
+    message('ابتدا زیرنویس اضافه کنید.');
+    return;
+  }
 
- const name=askName('MAX-SUBTITLE.srt','.srt');
- if(!name)return;
+  const filename=askFileName(
+    'MAX-SUBTITLE.srt',
+    '.srt'
+  );
 
- const body=subtitles.map((s,i)=>
- (i+1)+'\r\n'+
- stamp(s.start)+' --> '+stamp(s.end)+'\r\n'+
- s.text
- ).join('\r\n\r\n');
+  if(!filename){
+    message('ذخیره لغو شد.');
+    return;
+  }
 
- await saveFile(
- name,body,'application/x-subrip;charset=utf-8'
- );
+  const body=subtitles.map((s,i)=>
+
+    (i+1)+'\r\n'+
+    stamp(s.start)+' --> '+stamp(s.end)+'\r\n'+
+    s.text
+
+  ).join('\r\n\r\n');
+
+  await saveFile(
+    filename,
+    body,
+    'application/x-subrip;charset=utf-8'
+  );
+
 };
 
 /* خروجی VTT */
+
 $('exportVtt').onclick=async()=>{
 
- if(!subtitles.length){
-  message('ابتدا زیرنویس اضافه کنید.');
-  return;
- }
+  if(!subtitles.length){
+    message('ابتدا زیرنویس اضافه کنید.');
+    return;
+  }
 
- const name=askName('MAX-SUBTITLE.vtt','.vtt');
- if(!name)return;
+  const filename=askFileName(
+    'MAX-SUBTITLE.vtt',
+    '.vtt'
+  );
 
- const body='WEBVTT\r\n\r\n'+subtitles.map(s=>
- stamp(s.start,false)+' --> '+
- stamp(s.end,false)+'\r\n'+s.text
- ).join('\r\n\r\n');
+  if(!filename){
+    message('ذخیره لغو شد.');
+    return;
+  }
 
- await saveFile(name,body,'text/vtt;charset=utf-8');
+  const body='WEBVTT\r\n\r\n'+subtitles.map(s=>
+
+    stamp(s.start,false)+' --> '+
+    stamp(s.end,false)+'\r\n'+
+    s.text
+
+  ).join('\r\n\r\n');
+
+  await saveFile(
+    filename,
+    body,
+    'text/vtt;charset=utf-8'
+  );
+
 };
 
 /* ذخیره پروژه */
+
 $('saveProject').onclick=async()=>{
 
- const name=askName('MAX-SUBTITLE-project.json','.json');
- if(!name)return;
+  const filename=askFileName(
+    'MAX-SUBTITLE-project.json',
+    '.json'
+  );
 
- const project={
-  app:'MAX SUBTITLE',
-  version:2,
-  subtitles,
-  style:{
-   size:$('size').value,
-   color:$('color').value,
-   font:$('font').value
+  if(!filename){
+    message('ذخیره لغو شد.');
+    return;
   }
- };
 
- await saveFile(
- name,
- JSON.stringify(project,null,2),
- 'application/json;charset=utf-8'
- );
+  const project={
+
+    app:'MAX SUBTITLE',
+    version:1,
+
+    subtitles:subtitles,
+
+    style:{
+
+      size:$('size').value,
+      color:$('color').value,
+      font:$('font').value
+
+    }
+
+  };
+
+  await saveFile(
+    filename,
+    JSON.stringify(project,null,2),
+    'application/json;charset=utf-8'
+  );
+
 };
 
 /* بازکردن پروژه */
+
 $('openProject').onclick=()=>{
- $('projectFile').click();
+  $('projectFile').click();
 };
 
 $('projectFile').onchange=async e=>{
 
- const f=e.target.files&&e.target.files[0];
- if(!f)return;
+  const f=e.target.files&&e.target.files[0];
 
- try{
+  if(!f)return;
 
-  const data=JSON.parse(await f.text());
+  try{
 
-  if(!Array.isArray(data.subtitles)||
-   !data.subtitles.every(s=>
-    typeof s.text==='string'&&
-    Number.isFinite(s.start)&&
-    Number.isFinite(s.end)&&
-    s.end>s.start
-   ))throw new Error('invalid');
+    const data=JSON.parse(
+      (await f.text()).replace(/^\uFEFF/,'')
+    );
 
-  subtitles=data.subtitles.slice().sort(
-   (a,b)=>a.start-b.start
-  );
+    if(
+      !Array.isArray(data.subtitles)||
+      !data.subtitles.every(s=>
+        typeof s.text==='string'&&
+        Number.isFinite(s.start)&&
+        Number.isFinite(s.end)&&
+        s.end>s.start
+      )
+    ){
+      throw new Error('invalid');
+    }
 
-  if(data.style){
+    subtitles=data.subtitles
+      .slice()
+      .sort((a,b)=>a.start-b.start);
 
-   $('size').value=data.style.size||25;
-   $('color').value=data.style.color||'#ffffff';
-   $('font').value=data.style.font||'Tahoma';
+    if(data.style){
 
-   applyStyle();
+      $('size').value=data.style.size||25;
+
+      $('size').dispatchEvent(new Event('input'));
+
+      $('color').value=data.style.color||'#ffffff';
+
+      $('color').dispatchEvent(new Event('input'));
+
+      $('font').value=data.style.font||'Tahoma';
+
+      $('font').dispatchEvent(new Event('change'));
+
+    }
+
+    renderList();
+
+    message('پروژه با موفقیت باز شد. ویدیو را جداگانه انتخاب کنید.');
+
+  }catch(err){
+
+    message('فایل پروژه معتبر نیست.');
+
   }
 
-  renderList();
+  e.target.value='';
 
-  message('پروژه با موفقیت باز شد. ویدیو را جداگانه انتخاب کنید.');
-
- }catch(err){
-
-  message('فایل پروژه معتبر نیست.');
- }
-
- e.target.value='';
 };
 
+/* راه اندازی اولیه */
+
+fillTimeFields('s',0);
+fillTimeFields('e',3);
+
+syncTimeFields('s');
+syncTimeFields('e');
+
 renderList();
-applyStyle();
-updateTime();
 
 </script>
+
 </body>
 </html>
