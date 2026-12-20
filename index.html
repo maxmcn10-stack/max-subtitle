@@ -3,411 +3,588 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#101010">
 <title>MAX SUBTITLE</title>
+
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#1d293b;--green:#20c982;--muted:#a9b8ca}
+:root{
+ --bg:#101010;
+ --panel:#1b1b1b;
+ --panel2:#252525;
+ --yellow:#f5c400;
+ --muted:#aaa;
+ --border:#383838;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:14px;background:var(--bg);color:white;font-family:Tahoma,Arial}
-header{text-align:center;padding:15px}
-h1{color:var(--green);font-size:27px}
-header p,.hint{color:var(--muted);font-size:13px;line-height:1.8}
-.panel{background:var(--panel);border:1px solid #334155;border-radius:15px;padding:15px;margin:13px 0}
-h2{font-size:16px;margin-top:0}
-label{display:block;font-size:13px;margin:10px 0 6px}
+body{
+ margin:0;padding:12px;
+ background:var(--bg);color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;padding:13px 5px 17px;flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--yellow)}
+.creator{
+ font-size:12px;color:#ddd;
+ border-right:1px solid #555;padding-right:12px;
+}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:13px;margin:10px 0;
+}
+h2{font-size:15px;margin:0 0 12px;color:var(--yellow)}
+label{display:block;font-size:12px;margin:10px 0 6px;color:#ddd}
 input,textarea,select,button{font:inherit}
-input[type=text],textarea,select{width:100%;padding:12px;background:#111c2c;color:white;border:1px solid #475569;border-radius:9px}
-input[type=file]{width:100%;padding:10px}
-textarea{min-height:75px}
-button{border:0;border-radius:9px;padding:12px;background:var(--green);color:#062417;font-weight:bold}
-button.secondary{background:#40516a;color:white}
-button.danger{background:#a92d3b;color:white}
-button.full{width:100%;margin-top:9px}
-video{width:100%;max-height:340px;background:#000;border-radius:10px;margin-top:10px}
-.preview{position:relative}
-#caption{position:absolute;bottom:48px;left:5%;width:90%;text-align:center;font-size:25px;font-weight:bold;text-shadow:2px 2px 4px black;pointer-events:none}
-.grid2,.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input[type=text],textarea,select{
+ width:100%;padding:11px;background:#111;color:#fff;
+ border:1px solid #444;border-radius:8px;
+}
+textarea{min-height:75px;resize:vertical}
+input[type=file]{width:100%;font-size:12px}
+button{
+ border:0;border-radius:8px;padding:11px;
+ background:var(--yellow);color:#111;font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#414141;color:white}
+button.danger{background:#a52c36;color:white}
+button:active{opacity:.75}
+video{
+ width:100%;max-height:270px;background:#000;
+ border-radius:9px;display:block;
+}
+.preview{position:relative;margin-top:10px}
+#caption{
+ position:absolute;bottom:40px;left:5%;width:90%;
+ text-align:center;font-size:25px;font-weight:bold;
+ text-shadow:2px 2px 5px #000;pointer-events:none;
+ white-space:pre-wrap;
+}
+.timebar{
+ display:flex;justify-content:space-between;
+ direction:ltr;font-size:11px;color:#ddd;margin-top:8px;
+}
+input[type=range]{width:100%;accent-color:var(--yellow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .time{direction:ltr;text-align:center}
-.item{background:#26364b;padding:12px;border-radius:10px;margin:9px 0}
-.item p{line-height:1.8;overflow-wrap:anywhere}
-.meta{direction:ltr;color:#b9c9da;font-size:12px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.actions button{font-size:12px;padding:10px 4px}
-#status{color:#8ef0c0;font-size:12px;line-height:2;margin-top:10px}
-.empty{text-align:center;color:var(--muted);padding:15px}
-input[type=range]{width:100%;accent-color:var(--green)}
-input[type=color]{width:100%;height:44px}
-footer{text-align:center;color:#718096;padding:15px;font-size:11px}
-@media(min-width:700px){body{max-width:760px;margin:auto}}
+.item{
+ background:var(--panel2);padding:11px;border-radius:9px;
+ margin:8px 0;border-right:3px solid var(--yellow);
+}
+.item p{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.meta{direction:ltr;color:#bbb;font-size:11px;margin:7px 0}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.actions button{font-size:11px;padding:9px 3px}
+.hint{font-size:11px;color:var(--muted);line-height:1.8}
+#status{font-size:12px;color:#f5d95e;line-height:2;margin-top:8px}
+.empty{text-align:center;color:#999;padding:18px;font-size:12px}
+input[type=color]{width:100%;height:40px;background:#111;border:0}
+footer{text-align:center;color:#777;font-size:10px;padding:15px}
+@media(min-width:700px){body{max-width:650px;margin:auto}}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>MAX SUBTITLE</h1>
-<p>ویرایشگر دستی زیرنویس فارسی</p>
+ <div class="logo">MAX SUBTITLE</div>
+ <div class="creator">سازنده: رسول حسین پور</div>
 </header>
 
 <section class="panel">
-<h2>۱. انتخاب ویدیو</h2>
-<input type="file" id="file" accept="video/*">
-<div class="preview">
-<video id="video" controls playsinline></video>
-<div id="caption"></div>
-</div>
-<p id="duration" class="hint">مدت فیلم: انتخاب نشده</p>
-<div class="toolbar">
-<button class="secondary" id="markStart">ثبت شروع</button>
-<button class="secondary" id="markEnd">ثبت پایان</button>
-</div>
+ <h2>۱. انتخاب و تماشای فیلم</h2>
+ <input type="file" id="file" accept="video/*">
+
+ <div class="preview">
+  <video id="video" controls playsinline></video>
+  <div id="caption"></div>
+ </div>
+
+ <div class="timebar">
+  <span id="currentTime">00:00:00.0</span>
+  <span id="duration">00:00:00.0</span>
+ </div>
+
+ <input type="range" id="seek" min="0" max="100" value="0" step="0.01">
+
+ <div class="grid3">
+  <button class="secondary" id="back">⏪ ۱ ثانیه</button>
+  <button id="playPause">▶ پخش</button>
+  <button class="secondary" id="forward">۱ ثانیه ⏩</button>
+ </div>
 </section>
 
 <section class="panel">
-<h2>۲. ساخت زیرنویس</h2>
-<label>متن زیرنویس</label>
-<textarea id="words" placeholder="متن زیرنویس را بنویسید"></textarea>
-<div class="grid2">
-<div>
-<label>زمان شروع</label>
-<input id="start" class="time" type="text" value="00:00:00.0">
-</div>
-<div>
-<label>زمان پایان</label>
-<input id="end" class="time" type="text" value="00:00:03.0">
-</div>
-</div>
-<p class="hint">فرمت: ساعت:دقیقه:ثانیه.دهم</p>
-<button class="full" id="saveSubtitle">＋ افزودن زیرنویس</button>
-<button class="full secondary" id="cancelEdit" hidden>لغو ویرایش</button>
-<div id="status" role="status"></div>
+ <h2>۲. نوشتن و زمان‌بندی زیرنویس</h2>
+
+ <label>متن زیرنویس</label>
+ <textarea id="words" placeholder="متن زیرنویس را بنویسید..."></textarea>
+
+ <div class="grid2">
+  <div>
+   <label>زمان شروع</label>
+   <input id="start" class="time" type="text" value="00:00:00.0">
+   <button class="secondary" style="width:100%;margin-top:6px" id="markStart">ثبت شروع از فیلم</button>
+  </div>
+  <div>
+   <label>زمان پایان</label>
+   <input id="end" class="time" type="text" value="00:00:03.0">
+   <button class="secondary" style="width:100%;margin-top:6px" id="markEnd">ثبت پایان از فیلم</button>
+  </div>
+ </div>
+
+ <p class="hint">فیلم را پخش کنید و در لحظه مناسب، شروع یا پایان زیرنویس را ثبت کنید.</p>
+
+ <button id="saveSubtitle" style="width:100%;margin-top:8px">＋ افزودن زیرنویس</button>
+ <button id="cancelEdit" class="secondary" style="width:100%;margin-top:7px" hidden>لغو ویرایش</button>
+ <div id="status" role="status"></div>
 </section>
 
 <section class="panel">
-<h2>۳. تنظیم ظاهر</h2>
-<label>اندازه نوشته: <span id="sizeValue">25</span> پیکسل</label>
-<input type="range" id="size" min="14" max="60" value="25">
-<div class="grid2">
-<div>
-<label>رنگ نوشته</label>
-<input type="color" id="color" value="#ffffff">
-</div>
-<div>
-<label>فونت</label>
-<select id="font">
-<option value="Tahoma">Tahoma</option>
-<option value="Arial">Arial</option>
-<option value="sans-serif">پیش‌فرض</option>
-</select>
-</div>
-</div>
+ <h2>۳. فهرست زیرنویس‌ها</h2>
+ <p id="count" class="hint">۰ زیرنویس</p>
+ <div id="list"><div class="empty">هنوز زیرنویسی اضافه نشده است.</div></div>
 </section>
 
 <section class="panel">
-<h2>۴. فهرست زیرنویس‌ها</h2>
-<p id="count" class="hint">۰ زیرنویس</p>
-<div id="list"><div class="empty">هنوز زیرنویسی اضافه نشده است.</div></div>
-<div class="toolbar">
-<button id="exportSrt">دریافت SRT</button>
-<button id="exportVtt" class="secondary">دریافت VTT</button>
-</div>
+ <h2>۴. تنظیم ظاهر زیرنویس</h2>
+
+ <label>اندازه نوشته: <span id="sizeValue">25</span> پیکسل</label>
+ <input type="range" id="size" min="14" max="60" value="25">
+
+ <div class="grid2">
+  <div>
+   <label>رنگ نوشته</label>
+   <input type="color" id="color" value="#ffffff">
+  </div>
+  <div>
+   <label>فونت</label>
+   <select id="font">
+    <option value="Tahoma">Tahoma</option>
+    <option value="Arial">Arial</option>
+    <option value="sans-serif">پیش‌فرض</option>
+   </select>
+  </div>
+ </div>
 </section>
 
 <section class="panel">
-<h2>۵. ذخیره و بازکردن پروژه</h2>
-<p class="hint">پروژه شامل متن‌ها و زمان‌بندی و تنظیمات است. ویدیو جداگانه انتخاب می‌شود.</p>
-<div class="toolbar">
-<button id="saveProject">ذخیره پروژه</button>
-<button id="openProject" class="secondary">بازکردن پروژه</button>
-</div>
-<input type="file" id="projectFile" accept=".json,application/json" hidden>
+ <h2>۵. خروجی زیرنویس</h2>
+ <div class="toolbar">
+  <button id="exportSrt">ذخیره فایل SRT</button>
+  <button id="exportVtt" class="secondary">ذخیره فایل VTT</button>
+ </div>
 </section>
 
-<footer>MAX SUBTITLE · نسخه اندروید</footer>
+<section class="panel">
+ <h2>۶. ذخیره و بازکردن پروژه</h2>
+ <p class="hint">متن‌ها، زمان‌بندی و تنظیمات ذخیره می‌شوند. ویدیو را پس از بازکردن پروژه دوباره انتخاب کنید.</p>
+ <div class="toolbar">
+  <button id="saveProject">ذخیره پروژه</button>
+  <button id="openProject" class="secondary">بازکردن پروژه</button>
+ </div>
+ <input type="file" id="projectFile" accept=".json,application/json" hidden>
+</section>
+
+<footer>MAX SUBTITLE · سازنده: رسول حسین پور</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const video=$('video'),caption=$('caption');
-let subtitles=[],editIndex=-1,videoUrl=null;
+const video=$('video');
+const caption=$('caption');
 
-function message(t){$('status').textContent=t}
+let subtitles=[];
+let editIndex=-1;
+let videoUrl=null;
+
+function message(t){
+ $('status').textContent=t;
+}
 
 function normalizeDigits(v){
-return String(v)
-.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-.replace(/،/g,'.').replace(/٫/g,'.').trim();
+ return String(v)
+ .replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+ .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+ .replace(/،/g,'.').replace(/٫/g,'.').trim();
 }
 
 function formatTime(t){
-if(!Number.isFinite(t)||t<0)t=0;
-const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60);
-const d=Math.floor((t-Math.floor(t))*10+0.00001);
-return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+'.'+d;
+ if(!Number.isFinite(t)||t<0)t=0;
+ const h=Math.floor(t/3600);
+ const m=Math.floor(t%3600/60);
+ const s=Math.floor(t%60);
+ const d=Math.floor((t-Math.floor(t))*10+0.00001);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+'.'+d;
 }
 
 function parseTime(value){
-const p=normalizeDigits(value).split(':');
-if(p.length!==3)return NaN;
-const h=Number(p[0]),m=Number(p[1]),s=Number(p[2]);
-if(![h,m,s].every(Number.isFinite)||h<0||m<0||m>=60||s<0||s>=60)return NaN;
-return h*3600+m*60+s;
+ const p=normalizeDigits(value).split(':');
+ if(p.length!==3)return NaN;
+ const h=Number(p[0]),m=Number(p[1]),s=Number(p[2]);
+ if(![h,m,s].every(Number.isFinite)||h<0||m<0||m>=60||s<0||s>=60)return NaN;
+ return h*3600+m*60+s;
 }
 
 function stamp(t,comma=true){
-const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60);
-const ms=Math.round((t-Math.floor(t))*1000);
-return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+
-(comma?',':'.')+String(ms).padStart(3,'0');
+ const h=Math.floor(t/3600);
+ const m=Math.floor(t%3600/60);
+ const s=Math.floor(t%60);
+ const ms=Math.round((t-Math.floor(t))*1000);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')+
+ (comma?',':'.')+String(ms).padStart(3,'0');
 }
 
-/* ذخیره فایل در اندروید یا مرورگر */
+async function askFileName(defaultName){
+ const answer=prompt('نام فایل را وارد کنید:',defaultName);
+ if(answer===null)return null;
+ let name=answer.trim().replace(/[\\/:*?"<>|]/g,'-');
+ if(!name)return null;
+ return name;
+}
+
+/* ذخیره در همان پوشه قبلی Documents/MAX SUBTITLE */
 async function saveFile(name,content,type){
-try{
-const cap=window.Capacitor;
-const fs=cap&&cap.Plugins&&cap.Plugins.Filesystem;
+ try{
+  const cap=window.Capacitor;
+  const fs=cap&&cap.Plugins&&cap.Plugins.Filesystem;
 
-if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
-if(!fs)throw new Error('افزونه ذخیره‌سازی در دسترس نیست.');
+  if(cap&&cap.isNativePlatform&&cap.isNativePlatform()){
+   if(!fs)throw new Error('افزونه ذخیره‌سازی در دسترس نیست.');
 
-await fs.mkdir({
-path:'MAX SUBTITLE',
-directory:'DOCUMENTS',
-recursive:true
-}).catch(()=>{});
+   await fs.mkdir({
+    path:'MAX SUBTITLE',
+    directory:'DOCUMENTS',
+    recursive:true
+   }).catch(()=>{});
 
-await fs.writeFile({
-path:'MAX SUBTITLE/'+name,
-data:content,
-directory:'DOCUMENTS',
-encoding:'utf8',
-recursive:true
-});
+   await fs.writeFile({
+    path:'MAX SUBTITLE/'+name,
+    data:content,
+    directory:'DOCUMENTS',
+    encoding:'utf8',
+    recursive:true
+   });
 
-message('فایل با موفقیت در پوشه اسناد MAX SUBTITLE ذخیره شد.');
-return true;
-}
+   message('ذخیره شد: Documents/MAX SUBTITLE/'+name);
+   return true;
+  }
 
-/* نسخه مرورگر */
-const blob=new Blob(['\uFEFF',content],{type:type});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=name;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-message('درخواست دانلود فایل ارسال شد. پوشه دانلودها را بررسی کنید.');
-return true;
+  const blob=new Blob(['\uFEFF',content],{type:type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
 
-}catch(e){
-console.error(e);
-message('ذخیره انجام نشد: '+(e.message||'خطای نامشخص'));
-return false;
-}
+  message('درخواست دانلود ارسال شد. پوشه دانلودها را بررسی کنید.');
+  return true;
+
+ }catch(e){
+  console.error(e);
+  message('ذخیره انجام نشد: '+(e.message||'خطای نامشخص'));
+  return false;
+ }
 }
 
 $('file').addEventListener('change',e=>{
-const f=e.target.files&&e.target.files[0];
-if(!f)return;
-if(videoUrl)URL.revokeObjectURL(videoUrl);
-videoUrl=URL.createObjectURL(f);
-video.src=videoUrl;
-video.load();
-message('ویدیو انتخاب شد.');
+ const f=e.target.files&&e.target.files[0];
+ if(!f)return;
+
+ if(videoUrl)URL.revokeObjectURL(videoUrl);
+ videoUrl=URL.createObjectURL(f);
+ video.src=videoUrl;
+ video.load();
+ message('ویدیو انتخاب شد.');
 });
 
 video.addEventListener('loadedmetadata',()=>{
-$('duration').textContent='مدت فیلم: '+formatTime(video.duration);
+ $('duration').textContent=formatTime(video.duration);
+ $('seek').max=video.duration||100;
 });
 
+video.addEventListener('timeupdate',()=>{
+ const active=subtitles.find(s=>video.currentTime>=s.start&&video.currentTime<s.end);
+ caption.textContent=active?active.text:'';
+
+ $('currentTime').textContent=formatTime(video.currentTime);
+ if(video.duration){
+  $('seek').value=video.currentTime;
+ }
+});
+
+$('seek').addEventListener('input',()=>{
+ if(video.duration)video.currentTime=Number($('seek').value);
+});
+
+$('playPause').onclick=()=>{
+ if(!video.src){
+  message('ابتدا ویدیو را انتخاب کنید.');
+  return;
+ }
+ if(video.paused){
+  video.play();
+  $('playPause').textContent='Ⅱ مکث';
+ }else{
+  video.pause();
+  $('playPause').textContent='▶ پخش';
+ }
+};
+
+video.addEventListener('play',()=>{
+ $('playPause').textContent='Ⅱ مکث';
+});
+video.addEventListener('pause',()=>{
+ $('playPause').textContent='▶ پخش';
+});
+
+$('back').onclick=()=>{
+ if(video.src)video.currentTime=Math.max(0,video.currentTime-1);
+};
+$('forward').onclick=()=>{
+ if(video.src)video.currentTime=Math.min(video.duration||Infinity,video.currentTime+1);
+};
+
 $('markStart').onclick=()=>{
-if(!video.src){message('ابتدا ویدیو را انتخاب کنید.');return}
-$('start').value=formatTime(video.currentTime);
-$('end').value=formatTime(Math.min(video.duration||video.currentTime+3,video.currentTime+3));
+ if(!video.src){
+  message('ابتدا ویدیو را انتخاب کنید.');
+  return;
+ }
+ $('start').value=formatTime(video.currentTime);
+ $('end').value=formatTime(Math.min(video.duration||video.currentTime+3,video.currentTime+3));
 };
 
 $('markEnd').onclick=()=>{
-if(!video.src){message('ابتدا ویدیو را انتخاب کنید.');return}
-$('end').value=formatTime(video.currentTime);
+ if(!video.src){
+  message('ابتدا ویدیو را انتخاب کنید.');
+  return;
+ }
+ $('end').value=formatTime(video.currentTime);
 };
 
 $('size').oninput=e=>{
-caption.style.fontSize=e.target.value+'px';
-$('sizeValue').textContent=e.target.value;
+ caption.style.fontSize=e.target.value+'px';
+ $('sizeValue').textContent=e.target.value;
 };
-
 $('color').oninput=e=>caption.style.color=e.target.value;
 $('font').onchange=e=>caption.style.fontFamily=e.target.value;
 
 $('saveSubtitle').onclick=()=>{
-const text=$('words').value.trim();
-const start=parseTime($('start').value);
-const end=parseTime($('end').value);
+ const text=$('words').value.trim();
+ const start=parseTime($('start').value);
+ const end=parseTime($('end').value);
 
-if(!text){message('متن زیرنویس را وارد کنید.');return}
-if(!Number.isFinite(start)||!Number.isFinite(end)){
-message('زمان واردشده معتبر نیست.');return;
-}
-if(end<=start){message('زمان پایان باید بعد از شروع باشد.');return}
-if(video.duration&&end>video.duration+0.05){
-message('زمان پایان از مدت ویدیو بیشتر است.');return;
-}
+ if(!text){
+  message('متن زیرنویس را وارد کنید.');
+  return;
+ }
+ if(!Number.isFinite(start)||!Number.isFinite(end)){
+  message('زمان واردشده معتبر نیست.');
+  return;
+ }
+ if(end<=start){
+  message('زمان پایان باید بعد از شروع باشد.');
+  return;
+ }
+ if(video.duration&&end>video.duration+0.05){
+  message('زمان پایان از مدت ویدیو بیشتر است.');
+  return;
+ }
 
-const item={text,start,end};
-if(editIndex>=0)subtitles[editIndex]=item;
-else subtitles.push(item);
+ const item={text,start,end};
 
-subtitles.sort((a,b)=>a.start-b.start);
-editIndex=-1;
-$('words').value='';
-$('saveSubtitle').textContent='＋ افزودن زیرنویس';
-$('cancelEdit').hidden=true;
-renderList();
-message('زیرنویس ثبت شد.');
+ if(editIndex>=0)subtitles[editIndex]=item;
+ else subtitles.push(item);
+
+ subtitles.sort((a,b)=>a.start-b.start);
+
+ editIndex=-1;
+ $('words').value='';
+ $('saveSubtitle').textContent='＋ افزودن زیرنویس';
+ $('cancelEdit').hidden=true;
+
+ renderList();
+ message('زیرنویس ثبت شد.');
 };
 
 $('cancelEdit').onclick=()=>{
-editIndex=-1;
-$('words').value='';
-$('start').value='00:00:00.0';
-$('end').value='00:00:03.0';
-$('saveSubtitle').textContent='＋ افزودن زیرنویس';
-$('cancelEdit').hidden=true;
-message('ویرایش لغو شد.');
+ editIndex=-1;
+ $('words').value='';
+ $('start').value='00:00:00.0';
+ $('end').value='00:00:03.0';
+ $('saveSubtitle').textContent='＋ افزودن زیرنویس';
+ $('cancelEdit').hidden=true;
+ message('ویرایش لغو شد.');
 };
 
 function makeButton(label,cls,fn){
-const b=document.createElement('button');
-b.textContent=label;
-b.className=cls;
-b.onclick=fn;
-return b;
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.className=cls;
+ b.onclick=fn;
+ return b;
 }
 
 function renderList(){
-$('count').textContent=subtitles.length+' زیرنویس';
-const list=$('list');
-list.replaceChildren();
+ $('count').textContent=subtitles.length+' زیرنویس';
+ const list=$('list');
+ list.replaceChildren();
 
-if(!subtitles.length){
-const empty=document.createElement('div');
-empty.className='empty';
-empty.textContent='هنوز زیرنویسی اضافه نشده است.';
-list.append(empty);
-return;
+ if(!subtitles.length){
+  const empty=document.createElement('div');
+  empty.className='empty';
+  empty.textContent='هنوز زیرنویسی اضافه نشده است.';
+  list.append(empty);
+  return;
+ }
+
+ subtitles.forEach((s,i)=>{
+  const div=document.createElement('div');
+  div.className='item';
+
+  const p=document.createElement('p');
+  p.textContent=(i+1)+'. '+s.text;
+
+  const meta=document.createElement('div');
+  meta.className='meta';
+  meta.textContent=formatTime(s.start)+' → '+formatTime(s.end);
+
+  const actions=document.createElement('div');
+  actions.className='actions';
+
+  actions.append(
+   makeButton('پخش','secondary',()=>{
+    if(video.src){
+     video.currentTime=s.start;
+     video.play();
+    }else{
+     message('ابتدا ویدیو را انتخاب کنید.');
+    }
+   }),
+   makeButton('ویرایش','secondary',()=>{
+    editIndex=i;
+    $('words').value=s.text;
+    $('start').value=formatTime(s.start);
+    $('end').value=formatTime(s.end);
+    $('saveSubtitle').textContent='ذخیره تغییرات';
+    $('cancelEdit').hidden=false;
+    $('words').focus();
+    window.scrollTo({top:$('words').getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'});
+   }),
+   makeButton('حذف','danger',()=>{
+    subtitles.splice(i,1);
+    editIndex=-1;
+    renderList();
+    message('زیرنویس حذف شد.');
+   })
+  );
+
+  div.append(p,meta,actions);
+  list.append(div);
+ });
 }
-
-subtitles.forEach((s,i)=>{
-const div=document.createElement('div');
-div.className='item';
-const p=document.createElement('p');
-p.textContent=(i+1)+'. '+s.text;
-
-const meta=document.createElement('div');
-meta.className='meta';
-meta.textContent=formatTime(s.start)+' → '+formatTime(s.end);
-
-const actions=document.createElement('div');
-actions.className='actions';
-
-actions.append(
-makeButton('پخش','secondary',()=>{
-if(video.src){video.currentTime=s.start;video.pause()}
-else message('ابتدا ویدیو را انتخاب کنید.');
-}),
-makeButton('ویرایش','secondary',()=>{
-editIndex=i;
-$('words').value=s.text;
-$('start').value=formatTime(s.start);
-$('end').value=formatTime(s.end);
-$('saveSubtitle').textContent='ذخیره تغییرات';
-$('cancelEdit').hidden=false;
-$('words').focus();
-}),
-makeButton('حذف','danger',()=>{
-subtitles.splice(i,1);
-editIndex=-1;
-renderList();
-})
-);
-
-div.append(p,meta,actions);
-list.append(div);
-});
-}
-
-video.addEventListener('timeupdate',()=>{
-const active=subtitles.find(s=>video.currentTime>=s.start&&video.currentTime<s.end);
-caption.textContent=active?active.text:'';
-});
 
 $('exportSrt').onclick=async()=>{
-if(!subtitles.length){message('ابتدا زیرنویس اضافه کنید.');return}
-const body=subtitles.map((s,i)=>
-(i+1)+'\r\n'+stamp(s.start)+' --> '+stamp(s.end)+'\r\n'+s.text
-).join('\r\n\r\n');
-await saveFile('MAX-SUBTITLE.srt',body,'application/x-subrip;charset=utf-8');
+ if(!subtitles.length){
+  message('ابتدا زیرنویس اضافه کنید.');
+  return;
+ }
+
+ const name=await askFileName('MAX-SUBTITLE.srt');
+ if(!name)return;
+
+ const filename=name.toLowerCase().endsWith('.srt')?name:name+'.srt';
+
+ const body=subtitles.map((s,i)=>
+  (i+1)+'\r\n'+stamp(s.start)+' --> '+stamp(s.end)+'\r\n'+s.text
+ ).join('\r\n\r\n');
+
+ await saveFile(filename,body,'application/x-subrip;charset=utf-8');
 };
 
 $('exportVtt').onclick=async()=>{
-if(!subtitles.length){message('ابتدا زیرنویس اضافه کنید.');return}
-const body='WEBVTT\r\n\r\n'+subtitles.map(s=>
-stamp(s.start,false)+' --> '+stamp(s.end,false)+'\r\n'+s.text
-).join('\r\n\r\n');
-await saveFile('MAX-SUBTITLE.vtt',body,'text/vtt;charset=utf-8');
+ if(!subtitles.length){
+  message('ابتدا زیرنویس اضافه کنید.');
+  return;
+ }
+
+ const name=await askFileName('MAX-SUBTITLE.vtt');
+ if(!name)return;
+
+ const filename=name.toLowerCase().endsWith('.vtt')?name:name+'.vtt';
+
+ const body='WEBVTT\r\n\r\n'+subtitles.map(s=>
+  stamp(s.start,false)+' --> '+stamp(s.end,false)+'\r\n'+s.text
+ ).join('\r\n\r\n');
+
+ await saveFile(filename,body,'text/vtt;charset=utf-8');
 };
 
 $('saveProject').onclick=async()=>{
-const project={
-app:'MAX SUBTITLE',
-version:1,
-subtitles,
-style:{
-size:$('size').value,
-color:$('color').value,
-font:$('font').value
-}
-};
-await saveFile('MAX-SUBTITLE-project.json',JSON.stringify(project,null,2),'application/json;charset=utf-8');
+ const name=await askFileName('MAX-SUBTITLE-project.json');
+ if(!name)return;
+
+ const filename=name.toLowerCase().endsWith('.json')?name:name+'.json';
+
+ const project={
+  app:'MAX SUBTITLE',
+  version:1,
+  subtitles,
+  style:{
+   size:$('size').value,
+   color:$('color').value,
+   font:$('font').value
+  }
+ };
+
+ await saveFile(filename,JSON.stringify(project,null,2),'application/json;charset=utf-8');
 };
 
 $('openProject').onclick=()=>{
-$('projectFile').click();
+ $('projectFile').click();
 };
 
 $('projectFile').onchange=async e=>{
-const f=e.target.files&&e.target.files[0];
-if(!f)return;
+ const f=e.target.files&&e.target.files[0];
+ if(!f)return;
 
-try{
-const data=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+ try{
+  const data=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
 
-if(!Array.isArray(data.subtitles)||
-!data.subtitles.every(s=>
-typeof s.text==='string'&&
-Number.isFinite(s.start)&&
-Number.isFinite(s.end)&&s.end>s.start
-))throw new Error('invalid');
+  if(!Array.isArray(data.subtitles)||
+   !data.subtitles.every(s=>
+    typeof s.text==='string'&&
+    Number.isFinite(s.start)&&
+    Number.isFinite(s.end)&&s.end>s.start
+   ))throw new Error('invalid');
 
-subtitles=data.subtitles.slice().sort((a,b)=>a.start-b.start);
+  subtitles=data.subtitles.slice().sort((a,b)=>a.start-b.start);
 
-if(data.style){
-$('size').value=data.style.size||25;
-$('size').dispatchEvent(new Event('input'));
-$('color').value=data.style.color||'#ffffff';
-$('color').dispatchEvent(new Event('input'));
-$('font').value=data.style.font||'Tahoma';
-$('font').dispatchEvent(new Event('change'));
-}
+  if(data.style){
+   $('size').value=data.style.size||25;
+   $('size').dispatchEvent(new Event('input'));
 
-renderList();
-message('پروژه با موفقیت باز شد. ویدیو را جداگانه انتخاب کنید.');
+   $('color').value=data.style.color||'#ffffff';
+   $('color').dispatchEvent(new Event('input'));
 
-}catch(err){
-message('فایل پروژه معتبر نیست.');
-}
-e.target.value='';
+   $('font').value=data.style.font||'Tahoma';
+   $('font').dispatchEvent(new Event('change'));
+  }
+
+  renderList();
+  message('پروژه با موفقیت باز شد. ویدیو را جداگانه انتخاب کنید.');
+
+ }catch(err){
+  message('فایل پروژه معتبر نیست.');
+ }
+
+ e.target.value='';
 };
 
 renderList();
